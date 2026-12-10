@@ -1,6 +1,6 @@
 import json
 
-from config import EVENT_API_KEY, ADMIN_PASSWORD
+from config import ADMIN_PASSWORD, EVENT_API_KEY
 from network_tools import check_host
 from registration import create_registration, parse_seat_count
 from storage import save_registration

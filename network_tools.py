@@ -14,6 +14,7 @@ def check_host(hostname: str) -> str:
     result = subprocess.run(
         ["ping", flag, "1", hostname],
         shell=False,
+        check=False,
         capture_output=True,
         text=True,
         timeout=5,

@@ -1,0 +1,39 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> app.py:1:1
+  |
+1 | / import json
+2 | |
+3 | | from config import EVENT_API_KEY, ADMIN_PASSWORD
+4 | | from network_tools import check_host
+5 | | from registration import create_registration, parse_seat_count
+6 | | from storage import save_registration
+  | |_____________________________________^
+help: Organize imports
+  |
+2 |
+  - from config import EVENT_API_KEY, ADMIN_PASSWORD
+3 + from config import ADMIN_PASSWORD, EVENT_API_KEY
+4 | from network_tools import check_host
+  |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> network_tools.py:14:14
+   |
+12 |     flag = "-n" if platform.system() == "Windows" else "-c"
+13 |
+14 |     result = subprocess.run(
+   |              ^^^^^^^^^^^^^^
+15 |         ["ping", flag, "1", hostname],
+16 |         shell=False,
+   |
+help: Add explicit `check=False`
+   |
+15 |         ["ping", flag, "1", hostname],
+   -         shell=False,
+16 +         check=False, shell=False,
+17 |         capture_output=True,
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+Found 2 errors.
+[*] 1 fixable with `--fix`.

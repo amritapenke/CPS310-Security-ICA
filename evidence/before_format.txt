@@ -1,0 +1,33 @@
+unformatted: File would be reformatted
+  --> app.py:64:11
+   |
+63 | if __name__ == "__main__":
+   -     main()
+64 +     main()
+   |
+
+unformatted: File would be reformatted
+  --> network_tools.py:22:42
+   |
+21 |
+   -     return result.stdout or result.stderr
+22 +     return result.stdout or result.stderr
+   |
+
+unformatted: File would be reformatted
+  --> registration.py:29:6
+   |
+28 |         "seats": seats,
+   -     }
+29 +     }
+   |
+
+unformatted: File would be reformatted
+  --> tests/test_registration.py:32:47
+   |
+31 |     assert registration["seats"] == 2
+   -     assert "check_in_code" not in registration
+32 +     assert "check_in_code" not in registration
+   |
+
+4 files would be reformatted, 4 files already formatted
