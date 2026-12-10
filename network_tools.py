@@ -1,19 +1,19 @@
-"""Small network helper used by the event application."""
-
+import platform
+import re
 import subprocess
 
 
 def check_host(hostname: str) -> str:
-    """Ping a host once and return the command output.
+    """Safely ping a validated hostname."""
 
-    SECURITY NOTE: This intentionally builds a shell command from user input
-    so students can investigate and fix it.
-    """
-    command = f"ping -n 1 {hostname}"
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}", hostname):
+        return "Invalid hostname"
+
+    flag = "-n" if platform.system() == "Windows" else "-c"
 
     result = subprocess.run(
-        command,
-        shell=True,
+        ["ping", flag, "1", hostname],
+        shell=False,
         capture_output=True,
         text=True,
         timeout=5,
